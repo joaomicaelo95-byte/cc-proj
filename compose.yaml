@@ -9,8 +9,10 @@ services:
     depends_on:
       - php
     restart: unless-stopped
+
   php:
-    image: php:8.5-fpm-alpine
+    build: .
+    image: cc-proj-php:1.0
     volumes:
       - ./app:/var/www/html:ro
     restart: unless-stopped
