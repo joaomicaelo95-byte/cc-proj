@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portefólio pessoal — Desenvolvimento Web e Dispositivos Móveis.">
+    <title>Portefólio | Desenvolvimento de Software</title>
+    <style>
+        :root {
+            --bg: #0b1220;
+            --surface: #111c2e;
+            --surface2: #192740;
+            --text: #edf3ff;
+            --muted: #a8b6cc;
+            --accent: #6ee7c2;
+            --blue: #8daaff;
+            --line: rgba(195, 213, 245, .14);
+            --shadow: 0 18px 50px #0003
+        }
+
+        body.light {
+            --bg: #f4f7fc;
+            --surface: #fff;
+            --surface2: #edf2fa;
+            --text: #17233b;
+            --muted: #5e6b82;
+            --accent: #087c67;
+            --blue: #405fc8;
+            --line: #1d30521c;
+            --shadow: 0 18px 45px #24375a12
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 85px
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font: 16px/1.65 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+            transition: .25s
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        button {
+            font: inherit
+        }
+
+        .wrap {
+            width: min(1080px, calc(100% - 36px));
+            margin: auto
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            background: color-mix(in srgb, var(--bg) 86%, transparent);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--line)
+        }
+
+        nav {
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px
+        }
+
+        .logo {
+            font-weight: 900;
+            font-size: 1.15rem;
+            letter-spacing: -.05em
+        }
+
+        .logo span,
+        h1 em {
+            color: var(--accent)
+        }
+
+        .links {
+            display: flex;
+            gap: 22px;
+            color: var(--muted);
+            font-size: .9rem
+        }
+
+        .links a:hover {
+            color: var(--accent)
+        }
+
+        .navbuttons {
+            display: flex;
+            gap: 8px
+        }
+
+        .navbuttons button {
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--line);
+            border-radius: 11px;
+            padding: 8px 11px;
+            cursor: pointer
+        }
+
+        #menu {
+            display: none
+        }
+
+        .hero {
+            padding: 105px 0 78px;
+            position: relative;
+            overflow: hidden
+        }
+
+        .hero:after {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            width: 500px;
+            height: 500px;
+            right: -170px;
+            top: -210px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #6ee7c226, transparent 70%)
+        }
+
+        .eyebrow {
+            font-size: .74rem;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-weight: 850
+        }
+
+        h1 {
+            font-size: clamp(2.8rem, 7vw, 5.5rem);
+            line-height: 1.02;
+            letter-spacing: -.065em;
+            max-width: 850px;
+            margin: 17px 0
+        }
+
+        .lead {
+            max-width: 700px;
+            color: var(--muted);
+            font-size: 1.12rem
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 28px
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 17px;
+            border-radius: 12px;
+            font-weight: 750;
+            border: 1px solid var(--line)
+        }
+
+        .btn.main {
+            background: var(--accent);
+            color: #082019;
+            border-color: transparent
+        }
+
+        .btn.alt {
+            background: var(--surface)
+        }
+
+        .pills {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+            margin-top: 40px
+        }
+
+        .pill,
+        .tag {
+            background: var(--surface2);
+            border: 1px solid var(--line);
+            border-radius: 99px;
+            padding: 6px 11px;
+            color: var(--muted);
+            font-size: .82rem
+        }
+
+        section {
+            padding: 68px 0
+        }
+
+        .head {
+            margin-bottom: 26px
+        }
+
+        .head h2 {
+            font-size: clamp(1.9rem, 4vw, 2.65rem);
+            letter-spacing: -.05em;
+            line-height: 1.12;
+            margin: 7px 0
+        }
+
+        .head p,
+        .card p {
+            color: var(--muted);
+            margin: 0
+        }
+
+        .grid {
+            display: grid;
+            gap: 17px
+        }
+
+        .two {
+            grid-template-columns: 1.15fr .85fr
+        }
+
+        .three {
+            grid-template-columns: repeat(3, 1fr)
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 21px;
+            padding: 24px;
+            box-shadow: var(--shadow)
+        }
+
+        .card h3 {
+            margin: 0 0 9px;
+            font-size: 1.12rem
+        }
+
+        .card p+p {
+            margin-top: 12px
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 11px;
+            margin-top: 18px
+        }
+
+        .stat {
+            background: var(--surface2);
+            padding: 14px;
+            border-radius: 14px
+        }
+
+        .stat strong {
+            display: block;
+            color: var(--accent);
+            font-size: 1.45rem
+        }
+
+        .stat span {
+            font-size: .8rem;
+            color: var(--muted)
+        }
+
+        .timeline .item {
+            display: grid;
+            grid-template-columns: 145px 1fr;
+            gap: 20px;
+            padding: 19px 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .timeline .item:last-child {
+            border: 0;
+            padding-bottom: 0
+        }
+
+        .date {
+            color: var(--accent);
+            font-weight: 800;
+            font-size: .88rem
+        }
+
+        .item h3 {
+            margin: 0 0 5px
+        }
+
+        .item p {
+            color: var(--muted);
+            margin: 0
+        }
+
+        .score {
+            font-size: 1.7rem;
+            color: var(--accent);
+            font-weight: 950;
+            letter-spacing: -.06em
+        }
+
+        .label {
+            font-size: .74rem;
+            color: var(--blue);
+            font-weight: 850;
+            letter-spacing: .12em;
+            text-transform: uppercase
+        }
+
+        .achievement {
+            position: relative;
+            overflow: hidden
+        }
+
+        .achievement:after {
+            content: "20/20";
+            position: absolute;
+            right: 13px;
+            top: 3px;
+            font-size: 3.3rem;
+            font-weight: 950;
+            color: var(--accent);
+            opacity: .1
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 15px
+        }
+
+        .tag {
+            border-radius: 8px;
+            padding: 5px 9px
+        }
+
+        .skill p {
+            font-size: .92rem
+        }
+
+        .icon {
+            font-size: 1.5rem;
+            margin-bottom: 12px
+        }
+
+        .soft {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px
+        }
+
+        .soft div,
+        .language {
+            background: var(--surface2);
+            border-radius: 14px;
+            padding: 15px
+        }
+
+        .soft strong,
+        .language strong {
+            display: block
+        }
+
+        .soft span,
+        .language span {
+            color: var(--muted);
+            font-size: .83rem
+        }
+
+        .languages {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 11px
+        }
+
+        .contact {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 22px
+        }
+
+        .contact p {
+            max-width: 650px;
+            color: var(--muted)
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 23px 0;
+            color: var(--muted);
+            font-size: .85rem
+        }
+
+        .foot {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px
+        }
+
+        @media(max-width:800px) {
+            .three {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .soft {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                padding: 18px;
+                background: var(--surface);
+                border-bottom: 1px solid var(--line);
+                flex-direction: column
+            }
+
+            .links.open {
+                display: flex
+            }
+
+            #menu {
+                display: block
+            }
+        }
+
+        @media(max-width:560px) {
+            .hero {
+                padding: 75px 0 55px
+            }
+
+            section {
+                padding: 52px 0
+            }
+
+            .two,
+            .three {
+                grid-template-columns: 1fr
+            }
+
+            .timeline .item {
+                grid-template-columns: 1fr;
+                gap: 4px
+            }
+
+            .languages {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .contact {
+                align-items: flex-start;
+                flex-direction: column
+            }
+
+            .card {
+                padding: 20px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="wrap"><a class="logo" href="#inicio">portfolio<span>.</span></a>
+            <div class="links" id="links"><a href="#sobre">Sobre</a><a href="#formacao">Formação</a><a
+                    href="#experiencia">Experiência</a><a href="#competencias">Competências</a><a
+                    href="#idiomas">Idiomas</a></div>
+            <div class="navbuttons"><button id="theme" aria-label="Alternar tema">☀️ / 🌙</button><button id="menu"
+                    aria-label="Abrir menu" aria-expanded="false">☰</button></div>
+        </nav>
+    </header>
+    <main>
+        <section class="hero" id="inicio">
+            <div class="wrap">
+                <div class="eyebrow">Estudante · Desenvolvimento de Software</div>
+                <h1>Transformar problemas em <em>soluções.</em></h1>
+                <p class="lead">Sou estudante de Desenvolvimento para a Web e Dispositivos Móveis, com formação em
+                    Informática — Sistemas. Interesso-me pelo desenvolvimento web, pela lógica das aplicações e por
+                    perceber como a tecnologia pode resolver problemas reais.</p>
+                <div class="actions"><a class="btn main" href="#experiencia">Conhecer o meu percurso ↘</a><a
+                        class="btn alt" href="#competencias">Ver competências</a></div>
+                <div class="pills"><span class="pill">📍 Portugal</span><span class="pill">🎓 ISLA Gaia</span><span
+                        class="pill">💻 Web & aplicações</span><span class="pill">🏆 20/20 no estágio e na PAP</span>
+                </div>
+            </div>
+        </section>
+        <section id="sobre">
+            <div class="wrap">
+                <div class="head">
+                    <div class="eyebrow">01 / Perfil</div>
+                    <h2>Um pouco sobre mim</h2>
+                    <p>Interesso-me especialmente pela combinação entre desenvolvimento, resolução de problemas e
+                        aprendizagem contínua.</p>
+                </div>
+                <div class="grid two">
+                    <article class="card">
+                        <h3>O meu caminho na tecnologia</h3>
+                        <p>O meu foco atual é o desenvolvimento web. Gosto de criar interfaces simples e intuitivas, mas
+                            também de trabalhar no backend: implementar lógica, organizar dados, investigar erros e
+                            melhorar a estrutura e a manutenção do código.</p>
+                        <p>Um dos aspetos de que mais gosto na programação é enfrentar um problema difícil e conseguir
+                            perceber a sua origem. Sou persistente, organizado, responsável e valorizo o trabalho em
+                            equipa.</p>
+                    </article>
+                    <aside class="card">
+                        <h3>Em poucas palavras</h3>
+                        <div class="stats">
+                            <div class="stat"><strong>20/20</strong><span>Classificação no estágio</span></div>
+                            <div class="stat"><strong>20/20</strong><span>Classificação na PAP</span></div>
+                            <div class="stat"><strong>Web</strong><span>Área de maior interesse</span></div>
+                            <div class="stat"><strong>Frontend + Backend</strong><span>Áreas que gosto de
+                                    explorar</span></div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+        <section id="formacao">
+            <div class="wrap">
+                <div class="head">
+                    <div class="eyebrow">02 / Formação</div>
+                    <h2>Formação académica</h2>
+                    <p>Uma base em sistemas informáticos que estou a aprofundar com desenvolvimento web e mobile.</p>
+                </div>
+                <div class="card timeline">
+                    <div class="item">
+                        <div class="date">2025 — atual</div>
+                        <div>
+                            <h3>CTeSP — Desenvolvimento para a Web e Dispositivos Móveis</h3>
+                            <p>ISLA Gaia. Continuação do percurso na área de desenvolvimento de software, aplicações web
+                                e dispositivos móveis.</p>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="date">2022 — 2025</div>
+                        <div>
+                            <h3>Técnico de Informática — Sistemas</h3>
+                            <p>Escola Básica e Secundária de Canelas. Formação profissional na área de informática e
+                                sistemas, concluída com a realização da PAP e da formação em contexto de trabalho.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="experiencia">
+            <div class="wrap">
+                <div class="head">
+                    <div class="eyebrow">03 / Experiência e resultados</div>
+                    <h2>Experiência prática e conquistas</h2>
+                    <p>Do contexto profissional à concretização de um projeto final de curso: duas etapas importantes do
+                        meu percurso académico.</p>
+                </div>
+                <div class="grid two">
+                    <article class="card"><span class="label">Março — julho de 2025 · FCT</span>
+                        <h3>Estágio na IPBRICK / Expandindustria</h3>
+                        <p>Durante a Formação em Contexto de Trabalho tive contacto com o ecossistema iPortalDoc,
+                            incluindo informação sobre entidades, documentos e workflows. Trabalhei também com ambientes
+                            Linux, bases de dados e ferramentas de desenvolvimento e deployment.</p>
+                        <div class="tags"><span class="tag">iPortalDoc</span><span class="tag">PostgreSQL</span><span
+                                class="tag">Python</span><span class="tag">Streamlit</span><span
+                                class="tag">Docker</span><span class="tag">GitLab</span><span
+                                class="tag">Portainer</span><span class="tag">ProM</span><span class="tag">PNML</span>
+                        </div>
+                    </article>
+                    <article class="card achievement">
+                        <div class="score">20 / 20</div>
+                        <h3>Classificação final do estágio</h3>
+                        <p>Resultado máximo na Formação em Contexto de Trabalho, reconhecendo o trabalho desenvolvido e
+                            a experiência adquirida em contexto profissional.</p>
+                    </article>
+                    <article class="card"><span class="label">Projeto final de curso</span>
+                        <h3>Prova de Aptidão Profissional (PAP)</h3>
+                        <p>Projeto desenvolvido no âmbito do curso Técnico de Informática — Sistemas, representando a
+                            aplicação prática dos conhecimentos adquiridos ao longo da formação.</p>
+                        <p>A PAP foi concluída com a classificação máxima.</p>
+                    </article>
+                    <article class="card achievement">
+                        <div class="score">20 / 20</div>
+                        <h3>Classificação final da PAP</h3>
+                        <p>Uma conquista académica importante e o culminar de três anos de formação na área de
+                            Informática — Sistemas.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section id="trabalho">
+            <div class="wrap">
+                <div class="head">
+                    <div class="eyebrow">04 / Trabalho técnico</div>
+                    <h2>O que explorei no estágio</h2>
+                    <p>Uma experiência que me permitiu aproximar a programação, os dados e os processos de negócio.</p>
+                </div>
+                <div class="grid three">
+                    <article class="card">
+                        <div class="icon">📄</div>
+                        <h3>iPortalDoc e processos</h3>
+                        <p>Contacto com entidades, documentos e workflows, compreendendo a informação gerada e a forma
+                            como os processos são representados.</p>
+                    </article>
+                    <article class="card">
+                        <div class="icon">📊</div>
+                        <h3>Process Mining</h3>
+                        <p>Desenvolvimento de uma aplicação em Streamlit para trabalhar dados provenientes do PostgreSQL
+                            e apoiar a análise de processos.</p>
+                    </article>
+                    <article class="card">
+                        <div class="icon">🔄</div>
+                        <h3>Dados e ferramentas</h3>
+                        <p>Trabalho com exportação e transformação de dados, formatos JSON e PNML, redes de Petri e
+                            ferramentas como ProM.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section id="competencias">
+            <div class="wrap">
+                <div class="head">
+                    <div class="eyebrow">05 / Competências</div>
+                    <h2>Tecnologias e ferramentas</h2>
+                    <p>Conhecimentos desenvolvidos durante a formação, o estágio e o estudo autónomo. Algumas
+                        tecnologias continuam em aprofundamento.</p>
+                </div>
+                <div class="grid three">
+                    <article class="card skill">
+                        <h3>Desenvolvimento web</h3>
+                        <p>Estrutura, apresentação e interatividade de aplicações.</p>
+                        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span
+                                class="tag">JavaScript</span><span class="tag">PHP</span></div>
+                    </article>
+                    <article class="card skill">
+                        <h3>Programação</h3>
+                        <p>Lógica, estruturas de dados e resolução de problemas.</p>
+                        <div class="tags"><span class="tag">Python</span><span class="tag">Kotlin</span><span
+                                class="tag">Dart</span><span class="tag">Flutter</span></div>
+                    </article>
+                    <article class="card skill">
+                        <h3>Bases de dados</h3>
+                        <p>Modelação, consulta e organização de informação.</p>
+                        <div class="tags"><span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span
+                                class="tag">SQL</span></div>
+                    </article>
+                    <article class="card skill">
+                        <h3>Desenvolvimento e colaboração</h3>
+                        <p>Ferramentas de versionamento e ambientes de desenvolvimento.</p>
+                        <div class="tags"><span class="tag">GitLab</span><span class="tag">VS Code</span><span
+                                class="tag">Docker</span><span class="tag">Portainer</span></div>
+                    </article>
+                    <article class="card skill">
+                        <h3>Sistemas e infraestrutura</h3>
+                        <p>Configuração e utilização de diferentes ambientes informáticos.</p>
+                        <div class="tags"><span class="tag">Linux</span><span class="tag">Windows</span><span
+                                class="tag">VirtualBox</span><span class="tag">Hardware</span></div>
+                    </article>
+                    <article class="card skill">
+                        <h3>Análise de processos</h3>
+                        <p>Exploração de dados e representação de processos.</p>
+                        <div class="tags"><span class="tag">Streamlit</span><span class="tag">JSON</span><span
+                                class="tag">PNML</span><span class="tag">ProM 6.14</span></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section id="pessoais">
+            <div class="wrap">
+                <div class="head">
+                    <div class="eyebrow">06 / Competências pessoais</div>
+                    <h2>A forma como gosto de trabalhar</h2>
+                </div>
+                <div class="soft">
+                    <div><strong>Resolução de problemas</strong><span>Investigar, testar e encontrar a causa.</span>
+                    </div>
+                    <div><strong>Persistência</strong><span>Continuar até compreender e resolver.</span></div>
+                    <div><strong>Trabalho em equipa</strong><span>Colaborar e partilhar conhecimento.</span></div>
+                    <div><strong>Organização</strong><span>Trabalhar com responsabilidade e método.</span></div>
+                </div>
+            </div>
+        </section>
+        <section id="idiomas">
+            <div class="wrap">
+                <div class="head">
+                    <div class="eyebrow">07 / Idiomas</div>
+                    <h2>Comunicação</h2>
+                </div>
+                <div class="languages">
+                    <div class="language"><strong>Português</strong><span>Nativo</span></div>
+                    <div class="language"><strong>Inglês</strong><span>B2</span></div>
+                    <div class="language"><strong>Espanhol</strong><span>A2</span></div>
+                    <div class="language"><strong>Francês</strong><span>A1</span></div>
+                    <div class="language"><strong>Alemão</strong><span>A1</span></div>
+                </div>
+            </div>
+        </section>
+        <section id="contacto">
+            <div class="wrap">
+                <div class="card contact">
+                    <div>
+                        <div class="eyebrow">Próximo passo</div>
+                        <h2 style="margin:7px 0">Sempre a aprender e a construir.</h2>
+                        <p>Quero continuar a desenvolver as minhas competências, participar em novos projetos e ganhar
+                            experiência na área do desenvolvimento de software.</p>
+                    </div><a class="btn main" href="#inicio">Voltar ao início ↑</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap foot"><span>© <span id="year"></span> · Portefólio pessoal</span><span>Desenvolvido com HTML,
+                CSS e JavaScript.</span></div>
+    </footer>
+    <script>
+        const theme = document.getElementById('theme'), menu = document.getElementById('menu'), links = document.getElementById('links');
+        theme.addEventListener('click', () => { document.body.classList.toggle('light'); theme.textContent = document.body.classList.contains('light') ? '🌙 Tema escuro' : '☀️ Tema claro' });
+        menu.addEventListener('click', () => { const open = links.classList.toggle('open'); menu.setAttribute('aria-expanded', String(open)); menu.textContent = open ? '✕' : '☰' });
+        links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { links.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); menu.textContent = '☰' }));
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>
